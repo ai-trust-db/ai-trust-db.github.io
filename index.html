@@ -114,7 +114,7 @@ a{color:inherit}
 .mx .rh.g::before{background:#FDD962}.mx .rh.d::before{background:#FD9F48}.mx .rh.y::before{background:#F15E57}
 .rec{--c:245,243,238;position:relative;aspect-ratio:1;border:0;border-radius:8px;padding:0;cursor:pointer;background:rgba(var(--c),.11);box-shadow:inset 0 0 0 1px rgba(var(--c),.5);transition:opacity .35s ease,transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,background-color .25s ease}
 .rec:hover{background:rgba(var(--c),.14)}
-.rec.off{opacity:.12;transform:scale(.86)}
+.rec.dim{opacity:.12;transform:scale(.86)}
 .rec[aria-pressed="true"]{background:rgba(var(--c),.22);box-shadow:inset 0 0 0 1.5px rgba(var(--c),1),0 0 24px rgba(var(--c),.45)}
 .rec.h{--c:203,219,106}.rec.g{--c:253,217,98}.rec.d{--c:253,159,72}.rec.y{--c:241,94,87}
 .legend{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;margin:14px 0 0 63px;font:400 12px var(--mono);color:var(--faint)}
@@ -493,7 +493,7 @@ footer::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw)
     document.getElementById(gr==='n'?'mxN':'mxA').innerHTML=html;});
   const mxs=[...document.querySelectorAll('.mx')], btns=[...document.querySelectorAll('.mx .rec')]; let fa='all';
   const cnt=document.getElementById('count');
-  function apply(){let n=0;btns.forEach(b=>{const r=recs.find(x=>x.id===b.dataset.id);const ok=(fa==='all'||r.a===fa);b.classList.toggle('off',!ok);b.tabIndex=ok?0:-1;if(ok)n++});cnt.textContent=n+' из 80 записей'}
+  function apply(){let n=0;btns.forEach(b=>{const r=recs.find(x=>x.id===b.dataset.id);const ok=(fa==='all'||r.a===fa);b.classList.toggle('dim',!ok);b.tabIndex=ok?0:-1;if(ok)n++});cnt.textContent=n+' из 80 записей'}
   function show(r){btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===r.id?'true':'false'));
     document.getElementById('iId').textContent=(r.gr==='n'?'Новостной текст ':'Научный текст ')+pad(r.t)+' ('+({h:'человек',g:'ChatGPT',d:'DeepSeek',y:'Алиса'})[r.a]+')';
     document.getElementById('iSub').textContent='Тематический блок '+pad(r.t)+', '+AU[r.a];
