@@ -499,7 +499,8 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
       const NX=small?110:180, NZ=small?75:110;
       const pos=new Float32Array(NX*NZ*3);
       let p=0;
-      for(let i=0;i<NX;i++)for(let j=0;j<NZ;j++){pos[p++]=i/(NX-1)*2-1;pos[p++]=0;pos[p++]=j/(NZ-1)*2-1;}
+      const jx=1.6/(NX-1), jz=1.6/(NZ-1);
+      for(let i=0;i<NX;i++)for(let j=0;j<NZ;j++){pos[p++]=i/(NX-1)*2-1+(Math.random()-.5)*jx;pos[p++]=0;pos[p++]=j/(NZ-1)*2-1+(Math.random()-.5)*jz;}
       const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
       const uni={uT:{value:0},uM:{value:new THREE.Vector2(9,9)},uS:{value:0},uPx:{value:dpr*(small?3.8:4.8)}};
       const mat=new THREE.ShaderMaterial({uniforms:uni,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
@@ -511,7 +512,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
         vec3 g=vec3(.608,.898,.392),y=vec3(1.,.824,.247),o=vec3(1.,.541,.122),r=vec3(.941,.204,.173);
         vC=k<.35?mix(g,y,k/.35):(k<.68?mix(y,o,(k-.35)/.33):mix(o,r,(k-.68)/.32));
         vec4 mv=modelViewMatrix*vec4(w,1.);gl_Position=projectionMatrix*mv;
-        gl_PointSize=max(uPx*(1.6/-mv.z),uPx*.36);vA=smoothstep(10.,1.2,-mv.z)*(.55+.45*k)*(1.-uS*.6);}`,
+        gl_PointSize=max(uPx*(1.6/-mv.z),uPx*.36);vA=smoothstep(6.5,1.6,-mv.z)*(.55+.45*k)*(1.-uS*.6);}`,
         fragmentShader:`varying vec3 vC;varying float vA;void main(){vec2 c=gl_PointCoord-.5;float d=length(c);if(d>.5)discard;gl_FragColor=vec4(vC,vA*smoothstep(.5,.1,d));}`});
       scene.add(new THREE.Points(geo,mat));
       function size(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
@@ -521,7 +522,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
       let sc=0; addEventListener('scroll',()=>{sc=Math.min(1,scrollY/innerHeight)},{passive:true});
       const t0=performance.now();
       function frame(now){
-        const t=reduce?8:(now-t0)/1000;
+        const t=reduce?8:(now-t0)/1000*.6;
         uni.uT.value=t; uni.uS.value+=(sc-uni.uS.value)*.04;
         uni.uM.value.lerp(target,.06);
         const s=uni.uS.value;
