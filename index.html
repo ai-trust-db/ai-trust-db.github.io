@@ -173,7 +173,7 @@ a{color:inherit}
 .faq summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;margin-top:-8px;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:rotate(45deg);transition:transform .25s ease}
 .faq details[open] summary::after{transform:rotate(225deg);margin-top:-2px}
 .faq p{margin:0 0 22px;color:var(--mute);max-width:62ch;text-wrap:pretty}
-textarea{font:400 16px var(--sans);color:var(--ink);background:rgba(24,24,28,.92);border:0;border-radius:12px;padding:14px 16px;box-shadow:inset 0 0 0 1px var(--edge-2);resize:vertical;transition:box-shadow .2s ease}
+textarea{font:400 16px var(--sans);color:var(--ink);background:rgba(245,243,238,.05);border:0;border-radius:12px;padding:14px 16px;box-shadow:inset 0 0 0 1px var(--edge-2);resize:vertical;transition:box-shadow .2s ease}
 textarea:focus{outline:none;box-shadow:inset 0 0 0 1px var(--ink)}
 textarea::placeholder{color:var(--faint)}
 
@@ -181,16 +181,17 @@ textarea::placeholder{color:var(--faint)}
 .form-wrap{display:grid;gap:28px;margin-top:44px}
 form{padding:22px;display:grid;gap:14px}
 label.f{display:grid;gap:7px;font-size:14px;color:var(--mute)}
-input[type=text],input[type=email]{font:400 16px var(--sans);color:var(--ink);background:rgba(24,24,28,.92);border:0;border-radius:12px;padding:14px 16px;box-shadow:inset 0 0 0 1px var(--edge-2);transition:box-shadow .2s ease}
+input[type=text],input[type=email]{font:400 16px var(--sans);color:var(--ink);background:rgba(245,243,238,.05);border:0;border-radius:12px;padding:14px 16px;box-shadow:inset 0 0 0 1px var(--edge-2);transition:box-shadow .2s ease}
 input[type=text]:focus,input[type=email]:focus{outline:none;box-shadow:inset 0 0 0 1px var(--ink)}
 .sent{margin:0;min-height:22px;font-size:14px;color:var(--mute)}
+form button[type=submit]{width:100%;min-height:52px;margin-top:4px}
 .frow{display:grid;gap:14px}
-select{font:400 16px var(--sans);color:var(--ink);background:rgba(24,24,28,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23C9C4B8' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 16px center/12px 8px;border:0;border-radius:12px;padding:14px 44px 14px 16px;box-shadow:inset 0 0 0 1px var(--edge-2);-webkit-appearance:none;appearance:none;cursor:pointer;transition:box-shadow .2s ease}
+select{font:400 16px var(--sans);color:var(--ink);background:rgba(245,243,238,.05) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23C9C4B8' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 16px center/12px 8px;border:0;border-radius:12px;padding:14px 44px 14px 16px;box-shadow:inset 0 0 0 1px var(--edge-2);-webkit-appearance:none;appearance:none;cursor:pointer;transition:box-shadow .2s ease}
 select:focus{outline:none;box-shadow:inset 0 0 0 1px var(--ink)}
 select option{background:#16161A;color:#F5F3EE}
 .opt-l{color:var(--faint);font-size:13px;margin-left:6px}
 .agree{display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.45;color:var(--mute);cursor:pointer}
-.agree input{-webkit-appearance:none;appearance:none;width:20px;height:20px;margin:0;flex:none;border-radius:6px;background:rgba(24,24,28,.92);box-shadow:inset 0 0 0 1px var(--edge-2);cursor:pointer;transition:background-color .2s ease,box-shadow .2s ease}
+.agree input{-webkit-appearance:none;appearance:none;width:20px;height:20px;margin:0;flex:none;border-radius:6px;background:rgba(245,243,238,.05);box-shadow:inset 0 0 0 1px var(--edge-2);cursor:pointer;transition:background-color .2s ease,box-shadow .2s ease}
 .agree input:checked{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpath d='M1 5l3.5 3.5L11 1.5' fill='none' stroke='%230B0B0E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/12px 10px;box-shadow:none}
 .agree input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .agree a{color:var(--ink);text-underline-offset:3px}
