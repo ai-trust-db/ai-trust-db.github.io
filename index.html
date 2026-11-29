@@ -181,9 +181,13 @@ select option{background:#16161A;color:#F5F3EE}
 .next li::before{content:counter(nx);position:absolute;left:0;top:13px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:500 13px var(--mono);color:var(--ink);box-shadow:inset 0 0 0 1px var(--edge-2)}
 @media (min-width:720px){.frow{grid-template-columns:1fr 1fr}}
 
-footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
-.ft{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;padding-top:28px;border-top:1px solid var(--edge);font-size:13px;color:var(--faint)}
-.ft a{text-decoration:none;transition:color .2s ease}.ft a:hover{color:var(--ink)}
+footer{position:relative;z-index:0;color:var(--mute);font-size:14px}
+footer.wrap{padding-top:140px;padding-bottom:48px}
+footer::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);z-index:-1;background:linear-gradient(180deg,rgba(11,11,14,0) 0%,rgba(11,11,14,.92) 55%,#0B0B0E 100%)}
+.ft{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;font-size:14px;color:var(--mute)}
+.ft .logo{font-size:18px;color:var(--ink)}
+.ft-r{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center}
+.ft-r a{text-decoration:none;transition:color .2s ease}.ft-r a:hover{color:var(--ink)}
 
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
@@ -435,8 +439,8 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
 
   <footer class="wrap">
     <div class="ft">
-      <span>© 2026 AI-TRUST</span>
-      <a href="#" id="policy2">Политика обработки персональных данных</a>
+      <a class="logo" href="#top">AI-TRUST</a>
+      <div class="ft-r"><a href="#" id="policy2">Политика обработки персональных данных</a><span>© 2026</span></div>
     </div>
   </footer>
 </div>
