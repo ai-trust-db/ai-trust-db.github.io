@@ -245,9 +245,12 @@ footer::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw)
   #faq .faq{grid-column:2;grid-row:1;margin-top:0}
 }
 @media (max-width:1023px){
-  .scene{position:sticky;top:72px;z-index:1;height:300px;margin:0 calc(var(--pad)*-1);background:linear-gradient(180deg,#0B0B0E 78%,rgba(11,11,14,0))}
-  .stack{width:200px;height:200px}
-  .lay{position:relative;z-index:0}
+  .scene{height:390px;place-items:end center;padding-bottom:36px}
+  .stack{width:210px;height:210px}
+  .lay .ld{display:none}
+  .lay button.on .ld{display:block;margin-top:6px}
+  .lay .ln::after{content:"";display:inline-block;width:7px;height:7px;margin-left:10px;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:translateY(-3px) rotate(45deg);transition:transform .25s ease}
+  .lay button.on .ln::after{transform:translateY(0) rotate(225deg)}
 }
 @media (max-width:719px){
   .ofacts{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 20px}
@@ -474,8 +477,6 @@ footer::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw)
   function focusL(i){stack.classList.toggle('focus',i!==null);planes.forEach(pl=>pl.classList.toggle('on',+pl.dataset.i===i));lb.forEach(b=>b.classList.toggle('on',+b.dataset.i===i))}
   lb.forEach(b=>{const i=+b.dataset.i;b.addEventListener('mouseenter',()=>focusL(i));b.addEventListener('focus',()=>focusL(i));b.addEventListener('click',()=>focusL(i))});
   document.getElementById('lay').addEventListener('mouseleave',()=>{if(innerWidth>=1024)focusL(null)});
-  const lio=new IntersectionObserver(es=>{if(innerWidth>=1024)return;es.forEach(en=>{if(en.isIntersecting)focusL(+en.target.dataset.i)})},{rootMargin:'-62% 0px -30% 0px'});
-  lb.forEach(b=>lio.observe(b));
   stack.style.setProperty('--gap',(innerWidth<720?34:44)+'px');
 
   /* catalog */
