@@ -32,14 +32,14 @@ a{color:inherit}
 /* nav */
 .nav{position:fixed;top:12px;left:0;right:0;z-index:5}
 .nav .in{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
-.pill{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;border-radius:16px;background:rgba(11,11,14,.6);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 0 0 1px var(--edge)}
+.pill{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;border-radius:16px;background:rgba(11,11,14,.92);box-shadow:inset 0 0 0 1px var(--edge)}
 .logo{font:700 15px/1 var(--disp);letter-spacing:.02em;text-decoration:none}
 .links{display:none;gap:28px;font-size:14px;color:var(--mute)}
 .links a{text-decoration:none}.links a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:0;font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;transition:transform .15s ease,background-color .2s ease,box-shadow .2s ease}
 .btn:active{transform:scale(.97)}
 .btn-main{background:var(--ink);color:#0B0B0E}.btn-main:hover{background:#FCFBF8}
-.btn-glass{background:var(--glass);color:var(--ink);box-shadow:inset 0 0 0 1px var(--edge-2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.btn-glass{background:rgba(22,22,26,.92);color:var(--ink);box-shadow:inset 0 0 0 1px var(--edge-2)}
 .btn-glass:hover{background:var(--glass-2)}
 
 /* hero */
@@ -54,7 +54,7 @@ a{color:inherit}
 .sec{padding:88px 0}
 .sec-h{margin:0;font:700 clamp(30px,3.6vw,48px)/1.04 var(--disp);letter-spacing:-.03em;text-wrap:balance;max-width:18ch}
 .sec-p{margin:18px 0 0;max-width:56ch;color:var(--mute);font-size:17px;text-wrap:pretty}
-.panel{background:rgba(16,16,20,.7);backdrop-filter:blur(22px) saturate(130%);-webkit-backdrop-filter:blur(22px) saturate(130%);box-shadow:inset 0 0 0 1px var(--edge),0 30px 80px -40px rgba(0,0,0,.8);border-radius:24px}
+.panel{background:rgba(16,16,20,.94);box-shadow:inset 0 0 0 1px var(--edge),0 30px 80px -40px rgba(0,0,0,.8);border-radius:24px}
 
 /* anatomy */
 .anat{display:grid;gap:8px;margin-top:40px;align-items:center}
@@ -448,9 +448,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
   function focusL(i){stack.classList.toggle('focus',i!==null);planes.forEach(pl=>pl.classList.toggle('on',+pl.dataset.i===i));lb.forEach(b=>b.classList.toggle('on',+b.dataset.i===i))}
   lb.forEach(b=>{const i=+b.dataset.i;b.addEventListener('mouseenter',()=>focusL(i));b.addEventListener('focus',()=>focusL(i));b.addEventListener('click',()=>focusL(i))});
   document.getElementById('lay').addEventListener('mouseleave',()=>focusL(null));
-  const scn=document.getElementById('scene');
-  function explode(){const r=scn.getBoundingClientRect();const k=Math.max(0,Math.min(1,1-(r.top+r.height*.5)/innerHeight*1.1+.35));stack.style.setProperty('--gap',(innerWidth<720?14:18)+k*(innerWidth<720?34:62)+'px')}
-  addEventListener('scroll',explode,{passive:true}); addEventListener('resize',explode); explode();
+  stack.style.setProperty('--gap',(innerWidth<720?30:44)+'px');
 
   /* catalog */
   const AU={h:'авторский текст',g:'версия ChatGPT',d:'версия DeepSeek',y:'версия Алисы'}, RN={h:'Человек',g:'ChatGPT',d:'DeepSeek',y:'Алиса'};
@@ -489,7 +487,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
   function fallback(){cv.style.background='radial-gradient(80% 60% at 60% 90%,rgba(155,229,100,.22),transparent 60%),radial-gradient(60% 50% at 90% 70%,rgba(240,52,44,.22),transparent 60%),#0B0B0E'}
   if(!window.THREE){fallback()}else{
     let renderer;
-    try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:false,alpha:true,powerPreference:'high-performance'})}catch(err){renderer=null}
+    try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:false,alpha:false,powerPreference:'high-performance'});renderer.setClearColor(0x0B0B0E,1)}catch(err){renderer=null}
     if(!renderer){fallback()}else{
       const small=innerWidth<720;
       const dpr=Math.min(devicePixelRatio||1,small?1.5:2);
@@ -499,8 +497,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
       const NX=small?110:180, NZ=small?75:110;
       const pos=new Float32Array(NX*NZ*3);
       let p=0;
-      const jx=1.6/(NX-1), jz=1.6/(NZ-1);
-      for(let i=0;i<NX;i++)for(let j=0;j<NZ;j++){pos[p++]=i/(NX-1)*2-1+(Math.random()-.5)*jx;pos[p++]=0;pos[p++]=j/(NZ-1)*2-1+(Math.random()-.5)*jz;}
+      for(let i=0;i<NX;i++)for(let j=0;j<NZ;j++){pos[p++]=i/(NX-1)*2-1;pos[p++]=0;pos[p++]=j/(NZ-1)*2-1;}
       const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
       const uni={uT:{value:0},uM:{value:new THREE.Vector2(9,9)},uS:{value:0},uPx:{value:dpr*(small?3.8:4.8)}};
       const mat=new THREE.ShaderMaterial({uniforms:uni,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
@@ -512,7 +509,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
         vec3 g=vec3(.608,.898,.392),y=vec3(1.,.824,.247),o=vec3(1.,.541,.122),r=vec3(.941,.204,.173);
         vC=k<.35?mix(g,y,k/.35):(k<.68?mix(y,o,(k-.35)/.33):mix(o,r,(k-.68)/.32));
         vec4 mv=modelViewMatrix*vec4(w,1.);gl_Position=projectionMatrix*mv;
-        gl_PointSize=max(uPx*(1.6/-mv.z),uPx*.36);vA=smoothstep(6.5,1.6,-mv.z)*(.55+.45*k)*(1.-uS*.6);}`,
+        gl_PointSize=max(uPx*(1.6/-mv.z),uPx*.36);vA=smoothstep(10.,1.2,-mv.z)*(.55+.45*k)*(1.-uS*.6);}`,
         fragmentShader:`varying vec3 vC;varying float vA;void main(){vec2 c=gl_PointCoord-.5;float d=length(c);if(d>.5)discard;gl_FragColor=vec4(vC,vA*smoothstep(.5,.1,d));}`});
       scene.add(new THREE.Points(geo,mat));
       function size(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
@@ -522,7 +519,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
       let sc=0; addEventListener('scroll',()=>{sc=Math.min(1,scrollY/innerHeight)},{passive:true});
       const t0=performance.now();
       function frame(now){
-        const t=reduce?8:(now-t0)/1000*.6;
+        const t=reduce?8:(now-t0)/1000;
         uni.uT.value=t; uni.uS.value+=(sc-uni.uS.value)*.04;
         uni.uM.value.lerp(target,.06);
         const s=uni.uS.value;
