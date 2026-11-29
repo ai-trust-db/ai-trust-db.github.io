@@ -24,7 +24,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
-#field{position:absolute;top:0;left:0;width:100%;height:100vh;z-index:0;display:block}
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
 .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .page{position:relative;z-index:2}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
@@ -496,12 +496,12 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
       renderer.setPixelRatio(dpr);
       const scene=new THREE.Scene();
       const cam=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,50);
-      const NX=small?140:240, NZ=small?90:140;
+      const NX=small?110:180, NZ=small?75:110;
       const pos=new Float32Array(NX*NZ*3);
       let p=0;
       for(let i=0;i<NX;i++)for(let j=0;j<NZ;j++){pos[p++]=i/(NX-1)*2-1;pos[p++]=0;pos[p++]=j/(NZ-1)*2-1;}
       const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
-      const uni={uT:{value:0},uM:{value:new THREE.Vector2(9,9)},uS:{value:0},uPx:{value:dpr*(small?3.4:4.2)}};
+      const uni={uT:{value:0},uM:{value:new THREE.Vector2(9,9)},uS:{value:0},uPx:{value:dpr*(small?3.8:4.8)}};
       const mat=new THREE.ShaderMaterial({uniforms:uni,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
         vertexShader:`uniform float uT;uniform vec2 uM;uniform float uS;uniform float uPx;varying vec3 vC;varying float vA;
         void main(){vec3 p=position;float x=p.x*4.2,z=p.z*2.6;
@@ -511,7 +511,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
         vec3 g=vec3(.608,.898,.392),y=vec3(1.,.824,.247),o=vec3(1.,.541,.122),r=vec3(.941,.204,.173);
         vC=k<.35?mix(g,y,k/.35):(k<.68?mix(y,o,(k-.35)/.33):mix(o,r,(k-.68)/.32));
         vec4 mv=modelViewMatrix*vec4(w,1.);gl_Position=projectionMatrix*mv;
-        gl_PointSize=max(uPx*(1.6/-mv.z),uPx*.36);vA=smoothstep(10.,1.2,-mv.z)*(.55+.45*k);}`,
+        gl_PointSize=max(uPx*(1.6/-mv.z),uPx*.36);vA=smoothstep(10.,1.2,-mv.z)*(.55+.45*k)*(1.-uS*.6);}`,
         fragmentShader:`varying vec3 vC;varying float vA;void main(){vec2 c=gl_PointCoord-.5;float d=length(c);if(d>.5)discard;gl_FragColor=vec4(vC,vA*smoothstep(.5,.1,d));}`});
       scene.add(new THREE.Points(geo,mat));
       function size(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
@@ -521,9 +521,8 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
       let sc=0; addEventListener('scroll',()=>{sc=Math.min(1,scrollY/innerHeight)},{passive:true});
       const t0=performance.now();
       function frame(now){
-        if(scrollY>innerHeight*1.1){requestAnimationFrame(frame);return;}
         const t=reduce?8:(now-t0)/1000;
-        uni.uT.value=t; uni.uS.value+=(sc-uni.uS.value)*.08;
+        uni.uT.value=t; uni.uS.value+=(sc-uni.uS.value)*.04;
         uni.uM.value.lerp(target,.06);
         const s=uni.uS.value;
         cam.position.set(Math.sin(t*.05)*.3,.85,2.6); cam.lookAt(0,.05,-.8);
