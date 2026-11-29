@@ -244,6 +244,11 @@ footer::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw)
   #faq .wrap>.sec-h{align-self:start}
   #faq .faq{grid-column:2;grid-row:1;margin-top:0}
 }
+@media (max-width:1023px){
+  .scene{position:sticky;top:72px;z-index:1;height:300px;margin:0 calc(var(--pad)*-1);background:linear-gradient(180deg,#0B0B0E 78%,rgba(11,11,14,0))}
+  .stack{width:200px;height:200px}
+  .lay{position:relative;z-index:0}
+}
 @media (max-width:719px){
   .ofacts{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 20px}
 }
@@ -468,8 +473,10 @@ footer::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw)
   const stack=document.getElementById('stack'), planes=[...stack.children], lb=[...document.querySelectorAll('#lay button')];
   function focusL(i){stack.classList.toggle('focus',i!==null);planes.forEach(pl=>pl.classList.toggle('on',+pl.dataset.i===i));lb.forEach(b=>b.classList.toggle('on',+b.dataset.i===i))}
   lb.forEach(b=>{const i=+b.dataset.i;b.addEventListener('mouseenter',()=>focusL(i));b.addEventListener('focus',()=>focusL(i));b.addEventListener('click',()=>focusL(i))});
-  document.getElementById('lay').addEventListener('mouseleave',()=>focusL(null));
-  stack.style.setProperty('--gap',(innerWidth<720?30:44)+'px');
+  document.getElementById('lay').addEventListener('mouseleave',()=>{if(innerWidth>=1024)focusL(null)});
+  const lio=new IntersectionObserver(es=>{if(innerWidth>=1024)return;es.forEach(en=>{if(en.isIntersecting)focusL(+en.target.dataset.i)})},{rootMargin:'-62% 0px -30% 0px'});
+  lb.forEach(b=>lio.observe(b));
+  stack.style.setProperty('--gap',(innerWidth<720?34:44)+'px');
 
   /* catalog */
   const AU={h:'авторский текст',g:'версия ChatGPT',d:'версия DeepSeek',y:'версия Алисы'}, RN={h:'Человек',g:'ChatGPT',d:'DeepSeek',y:'Алиса'};
@@ -520,16 +527,16 @@ footer::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw)
       renderer.setPixelRatio(dpr);
       const scene=new THREE.Scene();
       const cam=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,50);
-      const NX=small?110:180, NZ=small?75:110;
+      const NX=180, NZ=110;
       const pos=new Float32Array(NX*NZ*3);
       let p=0;
       for(let i=0;i<NX;i++)for(let j=0;j<NZ;j++){pos[p++]=i/(NX-1)*2-1;pos[p++]=0;pos[p++]=j/(NZ-1)*2-1;}
       const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
-      const uni={uT:{value:0},uM:{value:new THREE.Vector2(9,9)},uS:{value:0},uPx:{value:dpr*(small?3.8:4.8)}};
+      const uni={uT:{value:0},uM:{value:new THREE.Vector2(9,9)},uS:{value:0},uPx:{value:dpr*(small?3.6:4.8)},uSX:{value:1}};
       const mat=new THREE.ShaderMaterial({uniforms:uni,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
-        vertexShader:`uniform float uT;uniform vec2 uM;uniform float uS;uniform float uPx;varying vec3 vC;varying float vA;
-        void main(){vec3 p=position;float x=p.x*4.2,z=p.z*2.6;
-        float h=sin(x*1.6+uT*.35)*.22+sin(z*2.3-uT*.28)*.18+sin((x+z)*3.1+uT*.55)*.07+sin(x*5.3-z*4.1+uT*.8)*.03;
+        vertexShader:`uniform float uT;uniform vec2 uM;uniform float uS;uniform float uPx;uniform float uSX;varying vec3 vC;varying float vA;
+        void main(){vec3 p=position;float xs=p.x*4.2,z=p.z*2.6,x=xs*uSX;
+        float h=sin(xs*1.6+uT*.35)*.22+sin(z*2.3-uT*.28)*.18+sin((xs+z)*3.1+uT*.55)*.07+sin(xs*5.3-z*4.1+uT*.8)*.03;
         float d=distance(vec2(x,z),uM);h+=exp(-d*d*1.4)*.42;
         vec3 w=vec3(x,h-.15,z);float k=clamp((h+.45)/.95,0.,1.);
         vec3 g=vec3(.608,.898,.392),y=vec3(1.,.824,.247),o=vec3(1.,.541,.122),r=vec3(.941,.204,.173);
@@ -538,7 +545,7 @@ footer::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw)
         gl_PointSize=max(uPx*(1.6/-mv.z),uPx*.36);vA=smoothstep(10.,1.2,-mv.z)*(.55+.45*k)*(1.-uS*.6);}`,
         fragmentShader:`varying vec3 vC;varying float vA;void main(){vec2 c=gl_PointCoord-.5;float d=length(c);if(d>.5)discard;gl_FragColor=vec4(vC,vA*smoothstep(.5,.1,d));}`});
       scene.add(new THREE.Points(geo,mat));
-      function size(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+      function size(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;uni.uSX.value=Math.min(1,Math.max(.34,cam.aspect/1.6));cam.updateProjectionMatrix()}
       size(); addEventListener('resize',size);
       const ray=new THREE.Raycaster(), plane=new THREE.Plane(new THREE.Vector3(0,1,0),0), hit=new THREE.Vector3(), m=new THREE.Vector2(), target=new THREE.Vector2(9,9);
       addEventListener('pointermove',e=>{m.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(m,cam);if(ray.ray.intersectPlane(plane,hit))target.set(hit.x,hit.z)},{passive:true});
